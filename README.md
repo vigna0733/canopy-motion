@@ -1,6 +1,7 @@
-# 林间旋转树冠 · 曳光生成器
+生成头顶的树冠。
+做pv要用到的
 
-当前阶段：**S0–S3 已完成，S4 交互式 Web 生成器已可运行**（`web/`）。
+<img width="1280" height="720" alt="unique_000" src="https://github.com/user-attachments/assets/5db1347b-2db8-4a2b-89ca-8739698d5172" />
 
 完整模型分工见 [`MODEL_PLAN.md`](MODEL_PLAN.md)，架构设计见 [`artifacts/03_design.md`](artifacts/03_design.md)，Web 生成器用法见下文。
 
@@ -15,7 +16,6 @@ src/                  S0 与盲测脚本
 out/                  后续生成器的输出
 ```
 
-## 已跑通的命令
 
 ```bash
 # 1. 参考片客观测量：重复帧、全局位移、拖影方向、rolling shutter、色彩
