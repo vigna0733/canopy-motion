@@ -1,0 +1,201 @@
+{
+  "input": "refs\\frames_s0",
+  "size": [
+    768,
+    433
+  ],
+  "container_fps": null,
+  "frame_repetition": {
+    "n_frames": 12,
+    "unique_every_n_frames": 1,
+    "duplicate_diff_median": 0.0
+  },
+  "pair": {
+    "i0": 3,
+    "i1": 4,
+    "step": 1,
+    "dx": -231.98,
+    "dy": -21.11,
+    "response": 0.024
+  },
+  "streak": {
+    "axis_deg_mod180": 4.0,
+    "min_energy": 715.45,
+    "max_energy": 8511.96,
+    "contrast": 11.9
+  },
+  "blur_proxy_px": 212.7,
+  "blur_proxy_fraction_width": null,
+  "shutter_fraction": 0.917,
+  "row_bands": {
+    "top": {
+      "dx": -56.49,
+      "dy": 4.96,
+      "response": 0.023
+    },
+    "mid": {
+      "dx": -261.4,
+      "dy": -26.69,
+      "response": 0.036
+    },
+    "bottom": {
+      "dx": -133.47,
+      "dy": -24.5,
+      "response": 0.026
+    },
+    "delta_dx_bottom_minus_top": -76.98
+  },
+  "flow_shear": {
+    "cells": [
+      {
+        "col": 0,
+        "row": 0,
+        "cx": 96,
+        "mag_px": 13.0,
+        "angle_deg": 19.8,
+        "coherent": false
+      },
+      {
+        "col": 1,
+        "row": 0,
+        "cx": 288,
+        "mag_px": 12.0,
+        "angle_deg": -40.8,
+        "coherent": false
+      },
+      {
+        "col": 2,
+        "row": 0,
+        "cx": 480,
+        "mag_px": 20.5,
+        "angle_deg": -32.5,
+        "coherent": false
+      },
+      {
+        "col": 3,
+        "row": 0,
+        "cx": 672,
+        "mag_px": 24.8,
+        "angle_deg": -10.0,
+        "coherent": false
+      },
+      {
+        "col": 0,
+        "row": 1,
+        "cx": 96,
+        "mag_px": 4.8,
+        "angle_deg": 29.9,
+        "coherent": false
+      },
+      {
+        "col": 1,
+        "row": 1,
+        "cx": 288,
+        "mag_px": 3.3,
+        "angle_deg": 86.3,
+        "coherent": false
+      },
+      {
+        "col": 2,
+        "row": 1,
+        "cx": 480,
+        "mag_px": 12.8,
+        "angle_deg": -3.8,
+        "coherent": false
+      },
+      {
+        "col": 3,
+        "row": 1,
+        "cx": 672,
+        "mag_px": 16.8,
+        "angle_deg": 12.5,
+        "coherent": false
+      },
+      {
+        "col": 0,
+        "row": 2,
+        "cx": 96,
+        "mag_px": 7.7,
+        "angle_deg": -2.1,
+        "coherent": false
+      },
+      {
+        "col": 1,
+        "row": 2,
+        "cx": 288,
+        "mag_px": 15.6,
+        "angle_deg": -66.1,
+        "coherent": false
+      },
+      {
+        "col": 2,
+        "row": 2,
+        "cx": 480,
+        "mag_px": 8.0,
+        "angle_deg": 5.0,
+        "coherent": false
+      },
+      {
+        "col": 3,
+        "row": 2,
+        "cx": 672,
+        "mag_px": 22.2,
+        "angle_deg": -14.2,
+        "coherent": false
+      }
+    ],
+    "coherent_angle_range_deg": null,
+    "n_coherent": 0
+  },
+  "color": {
+    "green_pixel_fraction": 0.7371565867975366,
+    "green_hue_median_deg": 104.0,
+    "green_hue_range_deg": [
+      84.0,
+      124.0
+    ],
+    "mean_saturation_green": 0.6957577466964722,
+    "clipped_highlights_fraction_v_gt_097": 0.033586532909930716,
+    "mean_bgr": [
+      59.07605008660508,
+      107.08563077367205,
+      73.05765252117013
+    ]
+  },
+  "warnings": [
+    "pair displacement 0.302 of width is too large for consecutive unique frames; the input is probably a sparse frame set, so blur_proxy is invalid"
+  ],
+  "blur_proxy_valid": false,
+  "checks": [
+    {
+      "metric": "motion_direction",
+      "value": 1.0,
+      "tolerance": 10,
+      "pass": true
+    },
+    {
+      "metric": "trail_length",
+      "value": null,
+      "target": 0.035,
+      "pass": false,
+      "reason": "invalid pair spacing; cannot measure blur"
+    },
+    {
+      "metric": "flow_shear",
+      "value": null,
+      "target": 16,
+      "tolerance": 8,
+      "pass": false
+    },
+    {
+      "metric": "rolling_shutter_delta_dx",
+      "value": -76.98,
+      "target": [
+        -12.0,
+        -2.5
+      ],
+      "pass": false
+    }
+  ],
+  "all_pass": false
+}

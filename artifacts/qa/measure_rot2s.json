@@ -1,0 +1,202 @@
+{
+  "input": "artifacts/preview/rot2s.mp4",
+  "size": [
+    1280,
+    720
+  ],
+  "container_fps": 25.0,
+  "frame_repetition": {
+    "n_frames": 51,
+    "unique_every_n_frames": 3,
+    "duplicate_diff_median": 0.008196433738425926
+  },
+  "pair": {
+    "i0": 42,
+    "i1": 45,
+    "step": 3,
+    "dx": -38.13,
+    "dy": 1.28,
+    "response": 0.342
+  },
+  "streak": {
+    "axis_deg_mod180": 179.0,
+    "min_energy": 97.39,
+    "max_energy": 500.32,
+    "contrast": 5.14
+  },
+  "blur_proxy_px": 35.0,
+  "blur_proxy_fraction_width": 0.0273,
+  "shutter_fraction": 0.917,
+  "row_bands": {
+    "top": {
+      "dx": -35.27,
+      "dy": 0.2,
+      "response": 0.268
+    },
+    "mid": {
+      "dx": -38.52,
+      "dy": 1.32,
+      "response": 0.477
+    },
+    "bottom": {
+      "dx": -42.37,
+      "dy": 1.54,
+      "response": 0.593
+    },
+    "delta_dx_bottom_minus_top": -7.1
+  },
+  "flow_shear": {
+    "cells": [
+      {
+        "col": 0,
+        "row": 0,
+        "cx": 160,
+        "mag_px": 16.9,
+        "angle_deg": 11.7,
+        "coherent": false
+      },
+      {
+        "col": 1,
+        "row": 0,
+        "cx": 480,
+        "mag_px": 31.7,
+        "angle_deg": 2.6,
+        "coherent": true
+      },
+      {
+        "col": 2,
+        "row": 0,
+        "cx": 800,
+        "mag_px": 33.5,
+        "angle_deg": -6.3,
+        "coherent": true
+      },
+      {
+        "col": 3,
+        "row": 0,
+        "cx": 1120,
+        "mag_px": 24.9,
+        "angle_deg": -15.3,
+        "coherent": false
+      },
+      {
+        "col": 0,
+        "row": 1,
+        "cx": 160,
+        "mag_px": 29.1,
+        "angle_deg": 5.8,
+        "coherent": false
+      },
+      {
+        "col": 1,
+        "row": 1,
+        "cx": 480,
+        "mag_px": 36.7,
+        "angle_deg": 1.4,
+        "coherent": true
+      },
+      {
+        "col": 2,
+        "row": 1,
+        "cx": 800,
+        "mag_px": 36.0,
+        "angle_deg": -3.9,
+        "coherent": true
+      },
+      {
+        "col": 3,
+        "row": 1,
+        "cx": 1120,
+        "mag_px": 16.8,
+        "angle_deg": -10.2,
+        "coherent": false
+      },
+      {
+        "col": 0,
+        "row": 2,
+        "cx": 160,
+        "mag_px": 32.3,
+        "angle_deg": 1.5,
+        "coherent": true
+      },
+      {
+        "col": 1,
+        "row": 2,
+        "cx": 480,
+        "mag_px": 35.5,
+        "angle_deg": -0.5,
+        "coherent": true
+      },
+      {
+        "col": 2,
+        "row": 2,
+        "cx": 800,
+        "mag_px": 30.5,
+        "angle_deg": -2.9,
+        "coherent": true
+      },
+      {
+        "col": 3,
+        "row": 2,
+        "cx": 1120,
+        "mag_px": 23.7,
+        "angle_deg": -4.2,
+        "coherent": false
+      }
+    ],
+    "coherent_angle_range_deg": 8.9,
+    "coherent_mag_min_px": 30.5,
+    "coherent_mag_max_px": 36.7,
+    "coherent_mag_ratio": 1.2,
+    "n_coherent": 7
+  },
+  "color": {
+    "green_pixel_fraction": 0.8439268663194445,
+    "green_hue_median_deg": 108.0,
+    "green_hue_range_deg": [
+      98.0,
+      114.0
+    ],
+    "mean_saturation_green": 0.70256108045578,
+    "clipped_highlights_fraction_v_gt_097": 0.07677734375,
+    "mean_bgr": [
+      56.97011393229167,
+      117.57221137152777,
+      69.32407769097222
+    ]
+  },
+  "warnings": [],
+  "blur_proxy_valid": true,
+  "checks": [
+    {
+      "metric": "motion_direction",
+      "value": 4.0,
+      "tolerance": 10,
+      "pass": true
+    },
+    {
+      "metric": "trail_length",
+      "value": 0.0273,
+      "target": 0.035,
+      "relative_error": 0.22,
+      "pass": true
+    },
+    {
+      "metric": "flow_shear",
+      "value": 8.9,
+      "target": 16,
+      "tolerance": 8,
+      "pass": true
+    },
+    {
+      "metric": "rolling_shutter_delta_dx",
+      "value": -7.1,
+      "target": [
+        -12.0,
+        -2.5
+      ],
+      "pass": true
+    }
+  ],
+  "all_pass": true
+}

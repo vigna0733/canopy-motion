@@ -1,0 +1,83 @@
+{
+  "source": {
+    "file": "refs/reference_canopy.mp4",
+    "size": [
+      852,
+      480
+    ],
+    "fps": 25.0,
+    "n_frames": 380,
+    "duration_s": 15.2
+  },
+  "frame_repetition": {
+    "n_frames": 380,
+    "unique_every_n_frames": 3,
+    "effective_fps": 8.333333333333334,
+    "mean_abs_diff_between_unique": 57.93002412623892,
+    "duplicate_diff_median": 0.018635074334898277
+  },
+  "global_motion": {
+    "method": "phase correlation, frame i vs i+3",
+    "step_frames": 3,
+    "interval_s": 0.12,
+    "samples": 16,
+    "moving_samples": 11,
+    "static_fraction": 0.3125,
+    "dx_px_median": -30.709598833193695,
+    "dx_px_range": [
+      -61.88713486729176,
+      -22.516232598565693
+    ],
+    "dy_px_median": -1.3210987719751017,
+    "response_median": 0.39576120141111776,
+    "fraction_width_per_interval": 0.036044130085908094,
+    "fraction_width_per_s": 0.30036775071590077,
+    "yaw_rate_deg_s_estimate": 19.52390379653355,
+    "assumed_hfov_deg": 65.0
+  },
+  "streak": {
+    "axis_deg_mod180": 3.0,
+    "min_energy": 449.4595947265625,
+    "max_energy": 8378.8037109375,
+    "contrast": 18.64195093228549,
+    "blur_length_proxy_px": 30.709598833193695,
+    "note": "blur proxy assumes ~360-degree shutter over one unique-frame interval"
+  },
+  "rolling_shutter": {
+    "top": {
+      "dx": -40.29824834503626,
+      "dy": -2.053768970677069,
+      "response": 0.28517196940051187
+    },
+    "mid": {
+      "dx": -44.203562964868354,
+      "dy": 0.6903803387535419,
+      "response": 0.367979034560698
+    },
+    "bottom": {
+      "dx": -47.20853076953182,
+      "dy": -2.0097047894147835,
+      "response": 0.5613003970296294
+    },
+    "delta_dx_top_to_bottom": 6.910282424495563
+  },
+  "color": {
+    "green_pixel_fraction": 0.6979215571205007,
+    "green_hue_median_deg": 88.0,
+    "green_hue_range_deg": [
+      74.0,
+      106.0
+    ],
+    "mean_saturation_green": 0.6847221851348877,
+    "clipped_highlights_fraction_v_gt_097": 0.014382824726134585,
+    "mean_bgr": [
+      63.416375684663535,
+      132.00568026212832,
+      107.41579372065728
+    ]
+  },
+  "notes": [
+    "yaw rate is screen-space, derived with an assumed horizontal FOV; not a real-world rotation speed.",
+    "duplicate frames are packaging/stop-motion, not motion blur."
+  ]
+}

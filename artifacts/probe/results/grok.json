@@ -1,0 +1,34 @@
+{
+  "a": {
+    "streak_axis_deg": 8,
+    "trail_type": "continuous",
+    "echo_copies": null,
+    "echo_spacing_px": null,
+    "color_cast": "green",
+    "confidence": 0.72
+  },
+  "b": {
+    "streak_axis_deg": 12,
+    "trail_type": "discrete_echo",
+    "echo_copies": 5,
+    "echo_spacing_px": 58,
+    "color_cast": "green",
+    "confidence": 0.63
+  },
+  "c": {
+    "streak_axis_deg": 0,
+    "trail_type": "none",
+    "echo_copies": null,
+    "echo_spacing_px": null,
+    "color_cast": "cyan",
+    "confidence": 0.8
+  },
+  "ref": {
+    "streak_axis_deg": 0,
+    "trail_type": "continuous",
+    "echo_copies": null,
+    "echo_spacing_px": null,
+    "color_cast": "neutral",
+    "confidence": 0.9
+  }
+}

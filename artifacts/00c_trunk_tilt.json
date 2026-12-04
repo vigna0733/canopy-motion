@@ -1,0 +1,35 @@
+{
+  "n_lines": 165,
+  "n_frames": 4,
+  "median_tilt_deg": 2.08,
+  "weighted_median_tilt_deg": 2.01,
+  "mean_tilt_deg": 4.25,
+  "p10_p90_tilt_deg": [
+    0.0,
+    12.4
+  ],
+  "per_frame": [
+    {
+      "frame": "f_00_src000.png",
+      "n_lines": 105,
+      "median_tilt_deg": 2.25
+    },
+    {
+      "frame": "f_03_src103.png",
+      "n_lines": 36,
+      "median_tilt_deg": 2.01
+    },
+    {
+      "frame": "f_06_src206.png",
+      "n_lines": 19,
+      "median_tilt_deg": 1.02
+    },
+    {
+      "frame": "f_09_src310.png",
+      "n_lines": 5,
+      "median_tilt_deg": 0.0
+    }
+  ],
+  "interpretation": "trunks are visibly tilted; roll is a real camera property, not just motion",
+  "verdict": "roll_present"
+}

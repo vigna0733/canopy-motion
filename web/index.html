@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Canopy Motion · 调参面板</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <main id="stage">
+      <div id="preview-wrap">
+        <img id="preview" alt="" />
+        <video id="videopreview" loop muted playsinline></video>
+        <div id="scanline" class="hidden"></div>
+        <div id="placeholder">调好参数后点「渲染」。成片由本地 Python 引擎生成，质量与预览一致。</div>
+      </div>
+      <div id="hud">
+        <span id="status">就绪</span>
+      </div>
+    </main>
+
+    <aside id="panel">
+      <header>
+        <h1>Canopy Motion</h1>
+        <p>调参面板 · Python 出片</p>
+      </header>
+
+      <div class="group">
+        <label class="row"><span>风格预设</span></label>
+        <select id="preset"></select>
+        <button id="btn-random" class="rand">随机所有参数</button>
+      </div>
+
+      <div id="controls"></div>
+
+      <div class="group">
+        <div class="ctrl">
+          <div class="lab"><span>视频时长</span><b id="secval">8.0s</b></div>
+          <input id="seconds" type="range" min="1" max="12" step="0.5" value="8" />
+        </div>
+      </div>
+
+      <div id="sonify"></div>
+
+      <footer>
+        <button id="btn-preview" class="primary">渲染预览帧</button>
+        <button id="btn-full">渲染高清帧</button>
+        <button id="btn-video">渲染视频</button>
+      </footer>
+      <p class="hint">预览帧 720p（约 3–8s）；高清帧 1280p；视频按 8.33 unique fps × 保持 3 帧封 25fps。</p>
+    </aside>
+  </div>
+  <script type="module" src="main.js"></script>
+</body>
+</html>

@@ -1,0 +1,184 @@
+{
+  "source": "refs/reference_canopy.mp4",
+  "pair": {
+    "first_frame": 217,
+    "step_frames": 3
+  },
+  "grid": {
+    "rows": 3,
+    "cols": 4
+  },
+  "cells": [
+    {
+      "row": 0,
+      "col": 0,
+      "cx": 106,
+      "cy": 80,
+      "vx_median": -61.58,
+      "vy_median": -15.71,
+      "mag_px": 63.55,
+      "angle_deg": 14.3,
+      "angle_iqr_deg": 1.6,
+      "moving_fraction": 1.0,
+      "coherent": true
+    },
+    {
+      "row": 0,
+      "col": 1,
+      "cx": 319,
+      "cy": 80,
+      "vx_median": -53.7,
+      "vy_median": -6.31,
+      "mag_px": 54.07,
+      "angle_deg": 6.7,
+      "angle_iqr_deg": 3.9,
+      "moving_fraction": 0.999,
+      "coherent": true
+    },
+    {
+      "row": 0,
+      "col": 2,
+      "cx": 532,
+      "cy": 80,
+      "vx_median": 1.48,
+      "vy_median": -10.38,
+      "mag_px": 10.48,
+      "angle_deg": -81.9,
+      "angle_iqr_deg": 43.3,
+      "moving_fraction": 1.0,
+      "coherent": false
+    },
+    {
+      "row": 0,
+      "col": 3,
+      "cx": 745,
+      "cy": 80,
+      "vx_median": -53.74,
+      "vy_median": 6.32,
+      "mag_px": 54.11,
+      "angle_deg": -6.7,
+      "angle_iqr_deg": 3.2,
+      "moving_fraction": 0.999,
+      "coherent": true
+    },
+    {
+      "row": 1,
+      "col": 0,
+      "cx": 106,
+      "cy": 240,
+      "vx_median": -62.1,
+      "vy_median": -12.02,
+      "mag_px": 63.26,
+      "angle_deg": 11.0,
+      "angle_iqr_deg": 1.8,
+      "moving_fraction": 1.0,
+      "coherent": true
+    },
+    {
+      "row": 1,
+      "col": 1,
+      "cx": 319,
+      "cy": 240,
+      "vx_median": -59.63,
+      "vy_median": -5.97,
+      "mag_px": 59.93,
+      "angle_deg": 5.7,
+      "angle_iqr_deg": 3.2,
+      "moving_fraction": 0.984,
+      "coherent": true
+    },
+    {
+      "row": 1,
+      "col": 2,
+      "cx": 532,
+      "cy": 240,
+      "vx_median": -16.76,
+      "vy_median": -2.25,
+      "mag_px": 16.91,
+      "angle_deg": 7.6,
+      "angle_iqr_deg": 18.8,
+      "moving_fraction": 0.999,
+      "coherent": false
+    },
+    {
+      "row": 1,
+      "col": 3,
+      "cx": 745,
+      "cy": 240,
+      "vx_median": -61.95,
+      "vy_median": 5.35,
+      "mag_px": 62.18,
+      "angle_deg": -4.9,
+      "angle_iqr_deg": 2.7,
+      "moving_fraction": 1.0,
+      "coherent": true
+    },
+    {
+      "row": 2,
+      "col": 0,
+      "cx": 106,
+      "cy": 400,
+      "vx_median": -66.66,
+      "vy_median": -10.85,
+      "mag_px": 67.54,
+      "angle_deg": 9.2,
+      "angle_iqr_deg": 1.4,
+      "moving_fraction": 0.999,
+      "coherent": true
+    },
+    {
+      "row": 2,
+      "col": 1,
+      "cx": 319,
+      "cy": 400,
+      "vx_median": -35.09,
+      "vy_median": -3.28,
+      "mag_px": 35.24,
+      "angle_deg": 5.3,
+      "angle_iqr_deg": 2.4,
+      "moving_fraction": 0.906,
+      "coherent": true
+    },
+    {
+      "row": 2,
+      "col": 2,
+      "cx": 532,
+      "cy": 400,
+      "vx_median": -0.87,
+      "vy_median": -0.09,
+      "mag_px": 0.87,
+      "angle_deg": 5.8,
+      "angle_iqr_deg": 12.8,
+      "moving_fraction": 0.709,
+      "coherent": false
+    },
+    {
+      "row": 2,
+      "col": 3,
+      "cx": 745,
+      "cy": 400,
+      "vx_median": -60.63,
+      "vy_median": 2.92,
+      "mag_px": 60.7,
+      "angle_deg": -2.8,
+      "angle_iqr_deg": 1.7,
+      "moving_fraction": 0.977,
+      "coherent": true
+    }
+  ],
+  "column_median_angle_deg": {
+    "0": 11.0,
+    "1": 5.7,
+    "3": -4.9
+  },
+  "trend": {
+    "slope_deg_per_100px": -2.55,
+    "r2": 0.949,
+    "angle_range_deg": 21.0,
+    "angle_std_deg": 6.94,
+    "n_cells": 9,
+    "n_rejected": 3
+  },
+  "regime": "weak_arc",
+  "interpretation": "mild direction change: plane shift is acceptable, optional slight per-column shear"
+}

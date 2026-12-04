@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+
+# Node / web
+node_modules/
+web/node_modules/
+
+# generated media & render outputs (large)
+artifacts/preview/
+artifacts/render/
+refs/frames/
+refs/frames_s0/
+out/
+
+# private reference media — must not be published
+*.mp4
+refs/*.png
+artifacts/probe/probe_*.png
+
+# logs / runtime
+*.log
+artifacts/server.log
+artifacts/serve_*.log
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

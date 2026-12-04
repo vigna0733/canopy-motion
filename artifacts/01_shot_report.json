@@ -1,0 +1,110 @@
+{
+  "source": {
+    "file": "refs/reference_canopy.mp4",
+    "fps": 25.0,
+    "unique_fps": 8.333,
+    "size": [852, 480],
+    "note": "有效帧率为 S0 实测：每 3 帧重复一次"
+  },
+  "camera": {
+    "motion": "yaw",
+    "motion_detail": "upward-pitched horizontal yaw (camera pans left-to-right while pitched up into the canopy, shifting scene features right-to-left with concave-upward arc trajectories around the zenith pole)",
+    "yaw_rate_deg_s": [15.0, 40.0],
+    "screen_yaw_rate_deg_s_at_65hfov": [14.0, 38.0],
+    "pitch_deg": [45.0, 68.0],
+    "fov_deg": [55.0, 72.0],
+    "roll_deg": [2.0, 6.0],
+    "confidence": 0.88
+  },
+  "exposure": {
+    "mode": "continuous_long_exposure",
+    "shutter_s": [0.09, 0.12],
+    "output_hold_frames": 3,
+    "effective_fps": 8.333,
+    "container_fps": 25.0,
+    "echo_count": 1,
+    "echo_spacing_frames": 0,
+    "echo_decay": 0.0,
+    "continuous_blur_px": [23.0, 62.0],
+    "confidence": 0.95
+  },
+  "artifacts": {
+    "rolling_shutter": [0.15, 0.35],
+    "rolling_shutter_delta_px": [3.0, 7.0],
+    "chromatic_aberration": [0.25, 0.45],
+    "bloom": [0.30, 0.50],
+    "grain": [0.05, 0.15],
+    "compression_macroblocking": [0.20, 0.35],
+    "confidence": 0.86
+  },
+  "palette": {
+    "green_hue": [74.0, 108.0],
+    "green_hue_median_deg": 88.0,
+    "highlight_tint": "cool_cyan_white_sky_fringe (#BCE8F5) with warm_yellow_green_sunlit_foliage (#E8F5B0) and tan_bark (#D8B898)",
+    "highlight_tint_sky_rgb": [220, 244, 255],
+    "highlight_tint_foliage_rgb": [232, 245, 176],
+    "saturation": [0.55, 0.78],
+    "clipped_highlights": [0.01, 0.045],
+    "confidence": 0.92
+  },
+  "evidence": [
+    {
+      "dimension": "exposure.mode",
+      "frame": "refs/blob_mid.png (4x crop of full_120.png region [250, 175, 380, 255])",
+      "region": [110, 165, 295, 245],
+      "region_in_full_120": [278, 216, 324, 236],
+      "observation": "4x 放大下，孤立的叶隙亮斑与树叉浅褐高光均呈现单条连续、内部亮度平滑过渡的水平拉丝条带（长度约 28-32px，与单步有效帧位移 30.7px 一致），沿水平运动轴无周期性多峰串珠或离散分身，证明为单帧连续长曝光（~0.10-0.12s，接近 360° 快门角）而非多帧离散回声。",
+      "confidence": 0.96
+    },
+    {
+      "dimension": "exposure.mode_vs_vertical_stacking",
+      "frame": "refs/crop_dash.png (2x crop of full_120.png region [260, 175, 540, 295])",
+      "region": [180, 10, 360, 230],
+      "region_in_full_120": [350, 180, 440, 290],
+      "observation": "树干右侧边缘看似“串珠”的结构实为垂直方向（Y 轴）排列的多个独立细小叶隙，每个叶隙沿水平运动方向（X 轴）各自拉出一条连续无断点的水平亮线（长约 25-35px），并非同一光源在时间上的离散多次曝光。",
+      "confidence": 0.95
+    },
+    {
+      "dimension": "camera.motion_and_yaw_rate",
+      "frame": "refs/frames_s0/f_02_src068.png -> f_03_src103.png -> refs/frames/full_120.png -> f_04_src137.png",
+      "region": [300, 165, 375, 280],
+      "observation": "带浅褐色高光的 Y 形分叉树干在 src068 位于画面右侧（x≈730），src103 移至中右（x≈475），src120 移至中左（x≈330），src137 移至左侧（x≈150）。画面内容整体自右向左平移（每 0.12s 有效帧位移 -22.5 至 -61.9px，中位 -30.7px），对应镜头自左向右摇摄（yaw），在 55°-72° HFOV 下屏幕等效角速度约 15°-40°/s。",
+      "confidence": 0.92
+    },
+    {
+      "dimension": "camera.pitch_and_roll",
+      "frame": "refs/frames_s0/f_08_src275.png & f_10_src344.png",
+      "region": [0, 0, 768, 432],
+      "observation": "全画幅拖影轨迹呈现围绕画面上方天顶极点（zenith pole）的同心圆弧弯曲：画面左三分之一（x: 0-250）条纹向右下方倾斜约 15°-22°，中央（x: 280-500）接近水平（约 2°-4°），右侧（x: 550-768）轻微向右上方扬起（约 5°-12°）。该弧形场是镜头大仰角（pitch 45°-68°）绕竖直轴水平摇摄的典型球面投影特征，左右倾角不对称对应约 2°-6° 的机身横滚（roll）。",
+      "confidence": 0.88
+    },
+    {
+      "dimension": "artifacts.rolling_shutter",
+      "frame": "refs/frames/full_120.png",
+      "region": [280, 0, 430, 480],
+      "observation": "上/中/下分带相位相关位移从顶部 dx=-40.3px 递增至底部 dx=-47.2px（差值约 6.9px）。这一差异由两部分叠加造成：一是仰拍球面投影下画面底部离天顶旋转极点更远、线速度天然高于顶部；二是 CMOS 逐行读出引入的轻中度 rolling shutter 剪切（强度约 0.15-0.35）。",
+      "confidence": 0.84
+    },
+    {
+      "dimension": "artifacts.chromatic_aberration_and_bloom",
+      "frame": "refs/crop_dash.png & refs/frames/full_120.png",
+      "region": [410, 170, 530, 290],
+      "observation": "天空过曝高光条带与深色树枝交界处可见 1-3px 的青蓝色色散镶边（chromatic aberration 约 0.25-0.45），且高亮天空区域向周围暗部枝叶柔和晕染包裹（bloom 约 0.30-0.50）；4x 裁切下无明显胶片颗粒，主要微观伪影为 H.264 8x8 宏块压缩痕迹（grain 约 0.05-0.15）。",
+      "confidence": 0.88
+    },
+    {
+      "dimension": "palette.color_and_highlights",
+      "frame": "refs/frames_s0/f_00_src000.png & refs/frames/full_120.png",
+      "region": [0, 0, 852, 480],
+      "observation": "树冠主体占画面约 70%，色调分布在暖黄绿（受光叶面 hue 74°-88°）至深翠绿（背光叶丛 hue 88°-108°），平均饱和度约 0.68；约 1%-4.5% 的像素为天空过曝死白（V>0.97），边缘带冷青色偏，受光叶片高光则呈暖黄绿色。",
+      "confidence": 0.92
+    }
+  ],
+  "summary": {
+    "motion": "镜头以 45°-68° 仰角朝向树冠、伴随 2°-6° 轻微横滚，做自左向右的变速水平摇摄（屏幕等效角速度 15°-40°/s），使拖影在画面上呈围绕上方天顶极点的上凹弧线。",
+    "exposure": "确认为单帧连续长曝光（快门约 0.09-0.12s，接近 8.33fps 下的 360° 快门角，连续模糊长度 23-62px），并在 25fps 容器中每帧重复 3 次（output_hold_frames=3），无多帧离散回声。",
+    "artifacts": "存在中度高光柔光晕染（bloom 0.30-0.50）与叶隙边缘青蓝色散（CA 0.25-0.45），上下约 3-7px 的位移差由仰拍极点投影与轻度 rolling shutter（0.15-0.35）共同产生，噪点极低但有轻度压缩宏块。",
+    "palette": "主体为高饱和度（0.55-0.78）的暖黄绿至翠绿树冠（Hue 74°-108°，中位 88°），1%-4.5% 的天空叶隙高光溢出为死白并带冷青色边，受光树叶与树皮高光偏暖黄绿与浅褐。",
+    "max_uncertainty": "真实焦距（HFOV 55°-72°）与仰角（45°-68°）存在透视耦合，且上下帧位移差（6.9px）中球面仰拍几何效应与物理传感器 rolling shutter 的精确拆分比例无法仅凭单目画面完全解耦。"
+  }
+}

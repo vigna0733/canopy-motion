@@ -1,0 +1,299 @@
+{
+  "version": 1,
+  "render": {
+    "width": 1280,
+    "height": 720,
+    "fps": 25,
+    "unique_fps": 8.333333,
+    "hold_frames": 3,
+    "duration_s": 8,
+    "seed": 20261203
+  },
+  "scene": {
+    "pitch_deg": 56.5,
+    "fov_deg": 65,
+    "layers": 3,
+    "leaf_density": 0.85,
+    "trunks": 3,
+    "defocus_px": [
+      0,
+      3,
+      12
+    ],
+    "palette": {
+      "green_hue": [
+        74,
+        106
+      ],
+      "green_hue_median_deg": 88,
+      "saturation": 0.6847
+    }
+  },
+  "camera": {
+    "yaw_rate_deg_s": 19.5239,
+    "roll_deg": 2.0,
+    "assumption": true,
+    "assumption_note": "由 S0c 实测树干加权中位倾角 2.0°（n=165 条近竖直线段，p10–p90 0°–12.4°）确定；roll 与运动倾斜/弧形场仍有耦合，但 2° 最符合树干实际倾角。",
+    "arc_shear_deg": 16,
+    "yaw_jitter": 0.03,
+    "pitch_wobble_deg": 1.5,
+    "parallax": 0.12,
+    "parallax_note": "S3 由参考片相干光流幅度比 1.0-1.25 反推；0.35 会产生 2.08 倍近/远速度比，与参考不符。增益 1.12/1.00/0.88。",
+    "pitch_deg": 21.0,
+    "pitch_deg_note": "仰拍相机上仰角；用于还原参考片的光流弱弧（约11.5°）与上下条带位移差。"
+  },
+  "exposure": {
+    "shutter_s": 0.11,
+    "shutter_angle_deg": 330,
+    "echo_count": 1,
+    "echo_spacing_frames": 0,
+    "echo_decay": 0,
+    "continuous_blur_px": 45,
+    "rolling_shutter": 0.25
+  },
+  "post": {
+    "bloom": 0.4,
+    "ca_px": 1.5,
+    "grain": 0.1,
+    "vignette": 0.12,
+    "highlight_tint": [
+      0.74,
+      0.91,
+      0.96
+    ]
+  },
+  "acceptance": [
+    {
+      "metric": "motion_direction",
+      "target_deg": 3,
+      "tolerance_deg": 10,
+      "measurement": "主拖影轴角度相对 S0 的 3°（mod 180）误差"
+    },
+    {
+      "metric": "trail_length",
+      "target": 0.035,
+      "tolerance_rel": 0.25,
+      "measurement": "连续拖影长度 / 输出画面宽度"
+    },
+    {
+      "metric": "trail_continuity",
+      "target": "continuous",
+      "pass": "主拖影轴覆盖率 >= 0.95，且无强度超过主峰 0.15 的离散次峰"
+    },
+    {
+      "metric": "canopy_structure",
+      "target_score": 4,
+      "scale_max": 5,
+      "pass": "叶片尺度、树冠密度与层次目视评分 >= 4/5"
+    },
+    {
+      "metric": "color",
+      "deltaE_max": 8,
+      "reference": {
+        "green_hue_median_deg": 88,
+        "saturation": 0.6847,
+        "highlight_tint": [
+          0.74,
+          0.91,
+          0.96
+        ]
+      }
+    },
+    {
+      "metric": "artifacts",
+      "target": "direction_consistent",
+      "pass": {
+        "rolling_shutter_dx_bottom_minus_top_px": [
+          -12.0,
+          -2.5
+        ],
+        "ca_fringe_tint": "cyan-blue",
+        "bloom": "高光向邻近暗部柔和扩散，不形成反向/分离光斑",
+        "rolling_shutter_reference": "43 moving pairs on refs/reference_canopy.mp4: range -11.45..-2.78, p10 -9.90, median -4.84"
+      }
+    },
+    {
+      "metric": "flow_shear",
+      "optional": true,
+      "target_deg": 16,
+      "tolerance_deg": 8,
+      "measurement": "左右两端拖影方向差"
+    }
+  ],
+  "consistency": {
+    "unique_fps_x_hold_frames": {
+      "calculation": "8.333333 × 3",
+      "result_fps": 24.999999,
+      "target_fps": 25,
+      "relative_error": 4e-08,
+      "pass": true
+    },
+    "shutter_s_x_unique_fps_x_360": {
+      "calculation": "0.11 × 8.333333 × 360",
+      "result_deg": 329.999987,
+      "target_deg": 330,
+      "relative_error": 4e-08,
+      "pass": true
+    },
+    "yaw_rate_x_shutter_over_fov_x_width": {
+      "calculation": "19.5239 × 0.11 ÷ 65 × 1280",
+      "result_px": 42.291,
+      "continuous_blur_px": 45,
+      "relative_error": 0.0602,
+      "allowed_relative_error": 0.15,
+      "pass": true
+    },
+    "s0_blur_proxy_scaled_to_output": {
+      "calculation": "30.7096 × 1280 ÷ 852",
+      "result_px": 46.14,
+      "continuous_blur_px": 45,
+      "relative_error": 0.0253,
+      "pass": true
+    }
+  },
+  "search_ranges": {
+    "scene": {
+      "pitch_deg": [
+        51,
+        62
+      ],
+      "fov_deg": [
+        60,
+        70
+      ],
+      "layers": [
+        3,
+        3
+      ],
+      "leaf_density": [
+        0.75,
+        0.95
+      ],
+      "trunks": [
+        2,
+        4
+      ],
+      "defocus_px_components": [
+        [
+          0,
+          0
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          8,
+          16
+        ]
+      ],
+      "green_hue_median_deg": [
+        84,
+        92
+      ],
+      "saturation": [
+        0.62,
+        0.75
+      ]
+    },
+    "camera": {
+      "yaw_rate_deg_s": [
+        17.6,
+        21.5
+      ],
+      "roll_deg": [
+        1,
+        3
+      ],
+      "arc_shear_deg": [
+        0,
+        24
+      ],
+      "yaw_jitter": [
+        0.02,
+        0.04
+      ],
+      "pitch_wobble_deg": [
+        1.0,
+        2.0
+      ],
+      "parallax": [
+        0.05,
+        0.2
+      ]
+    },
+    "exposure": {
+      "shutter_s": [
+        0.1,
+        0.12
+      ],
+      "shutter_angle_deg": [
+        300,
+        360
+      ],
+      "echo_count": [
+        1,
+        1
+      ],
+      "echo_spacing_frames": [
+        0,
+        0
+      ],
+      "echo_decay": [
+        0,
+        0
+      ],
+      "continuous_blur_px": [
+        38,
+        49
+      ],
+      "rolling_shutter": [
+        0.2,
+        0.3
+      ]
+    },
+    "post": {
+      "bloom": [
+        0.32,
+        0.48
+      ],
+      "ca_px": [
+        1.2,
+        1.8
+      ],
+      "grain": [
+        0.07,
+        0.13
+      ],
+      "vignette": [
+        0.085,
+        0.155
+      ],
+      "highlight_tint_rgb": {
+        "r": [
+          0.7,
+          0.78
+        ],
+        "g": [
+          0.88,
+          0.94
+        ],
+        "b": [
+          0.93,
+          0.99
+        ]
+      }
+    }
+  },
+  "notes": [
+    "S0 硬约束：unique_fps=8.333333、hold_frames=3、fps=25；yaw_rate_deg_s=19.5239 与 S0 在 assumed_hfov=65° 下的估计一致，green_hue 收窄到 S0 的 74°–106°，饱和度采用 S0 的 0.6847。",
+    "S0 连续拖影 proxy 为 30.71px/852px，按输出宽度换算约 46.14px；45px 与该值及投影公式结果 42.29px 均在 ±15% 内。echo_count=1 且 spacing/decay=0 表示关闭离散回声；continuous_blur_px 独立控制连续曝光模糊。",
+    "assumption:true：pitch_deg=56.5°取 S1 区间 [45,68] 中点；roll_deg=2.0°来自 S0c 实测树干倾角加权中位（n=165，p10–p90 0°–12.4°），不再取 S1 的 4°；滚动快门 0.25、bloom 0.40、grain 0.10 取 S1 范围中点，滚动快门观测还混有仰拍投影效应。",
+    "assumption:true：ca_px=1.5 是将 S1 描述的约 1–3px 青蓝边缘色散作保守像素量化；叶层、密度、树干数、景深、抖动、视差和暗角采用给定建议值，S0 未直接测量这些量。",
+    "S2 新增光流场为 weak_arc：9 个高置信格显示左到右方向趋势约 21°、R²=0.949；arc_shear_deg=16 表示整幅左右两端拖影方向差（相对中心的总夹角），非静态 roll。",
+    "S3 可据 arc_shear_deg 做轻微逐列方向偏移；若 S3 选择纯平移，将该值设为 0（关闭逐列剪切），不破坏全局一致性检查。",
+    "第一轮优先验证连续拖影长度/方向及 rolling_shutter 的上下位移符号；保持 echo 关闭。搜索时 shutter_s 与 shutter_angle_deg 必须按 unique_fps × 360 耦合，不能独立组合出不一致值。",
+    "验收线校准：rolling_shutter_dx_bottom_minus_top_px 原 [-9.9,-3.9] 会淘汰参考片自身约 30% 的运动帧对；按 43 组实测分布放宽为 [-12.0,-2.5]，参考片实测 -3.65 落在区间内。",
+    "parallax 从 0.35 修正为 0.12：参考片相干光流幅度比实测 1.0-1.25，0.35 对应 2.08 倍；0.12 对应 1.2727 倍，S3 设计文档已同步，光流幅度比验收线 <=1.3。"
+  ]
+}
