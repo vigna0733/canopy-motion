@@ -106,6 +106,16 @@ python src/canopy_fragments.py --image 256efb85030b4f4018adacf745cd98a7.jpg --vi
 
 面板：渲染模式选「碎块重组（任意图）」，输入图片路径，调碎块密度/大小/羽化/景深分层/重洗周期；「重新洗牌」换随机种子。
 
+## 按拍出图（130 BPM）
+
+```bash
+python src/beat_sequence.py --engine canopy --bpm 130 --seconds 60
+```
+
+- 130 BPM 四四拍：每拍 `0.4615s`，一分钟 **130 张**，每张随机参数（色调/密度/柔焦/曝光/转速/快门/倾角等）。
+- 输出：`out/beats/beat_000.png … beat_129.png`（1280×720），以及 `out/beat_25fps.mp4`（1500 帧）和 `out/beat_26fps.mp4`（1560 帧，每拍正好 12 帧）。
+- `out/beats/beats.json` 记录每拍的种子与参数，可复现。
+
 ## 下一步
 
 - 已补「仰拍弱弧」：相机 `pitch_deg=21°`，`measure_output` 测得 `flow_shear 8.9°`、`delta_dx −7.1`，2 秒成片 **all_pass=true**。
