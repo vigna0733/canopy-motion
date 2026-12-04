@@ -1,7 +1,9 @@
 生成头顶的树冠。
 做pv要用到的
+<img width="1280" height="720" alt="unique_000" src="https://github.com/user-attachments/assets/e175a0a2-bec9-417c-b3e9-ddceca1550f3" />
+<img width="1278" height="960" alt="seq_contact" src="https://github.com/user-attachments/assets/316bdff3-20eb-479a-a259-c2623f822005" />
+<img width="1280" height="720" alt="unique_000" src="https://github.com/user-attachments/assets/5b392cc8-480a-4c3d-92bf-f604738b5809" />
 
-<img width="1280" height="720" alt="unique_000" src="https://github.com/user-attachments/assets/5db1347b-2db8-4a2b-89ca-8739698d5172" />
 
 完整模型分工见 [`MODEL_PLAN.md`](MODEL_PLAN.md)，架构设计见 [`artifacts/03_design.md`](artifacts/03_design.md)，Web 生成器用法见下文。
 
