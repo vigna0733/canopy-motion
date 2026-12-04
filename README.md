@@ -72,7 +72,7 @@ python src/canopy_rot.py --preset soft --out artifacts/preview/rot_frame.png
 python src/canopy_rot.py --preset soft --video artifacts/preview/rot2s.mp4 --seconds 2
 ```
 
-- 面板预设下拉为「一 二 三 四 五」；命令行 `--preset` 仍用 `soft / dark / crisp / teal / warm`。
+
 - 面板「随机所有参数」：一次随机全部画面参数与声化参数，并自动渲染 720p 预览。
 - 验收：`python src/measure_output.py --input <视频或帧目录> --spec artifacts/02_spec.json`。
 
