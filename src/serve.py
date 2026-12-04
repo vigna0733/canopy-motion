@@ -22,6 +22,7 @@ from urllib.parse import unquote, urlparse
 import cv2
 import numpy as np
 
+from canopy_fragments import fragment_clip, fragment_frame
 from canopy_rot import PANEL, build_strip, post_process, render_sequence, sample_frame
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -30,6 +31,28 @@ OUT = ROOT / "artifacts" / "render"
 OUT.mkdir(parents=True, exist_ok=True)
 
 BASE_SPEC = json.loads((ROOT / "artifacts" / "02_spec.json").read_text(encoding="utf-8"))
+DEFAULT_IMAGE = "256efb85030b4f4018adacf745cd98a7.jpg"
+
+
+def _fragment_params(p: dict) -> dict:
+    return {
+        "density": float(p.get("frag_density", 1.0)),
+        "size_scale": float(p.get("frag_size", 1.0)),
+        "feather": float(p.get("frag_feather", 0.22)),
+        "defocus_scale": float(p.get("frag_defocus", 1.0)),
+        "reshuffle": int(p.get("frag_reshuffle", 0)),
+    }
+
+
+def _fragment_style(style: dict, p: dict) -> dict:
+    s = dict(style)
+    # the source is usually a photo; damp the exposure so it does not blow out
+    s["exposure"] = float(p.get("exposure", 1.65)) * 0.62
+    return s
+
+
+def _image_path(p: dict) -> str:
+    return p.get("image") or DEFAULT_IMAGE
 
 
 def params_to_spec_style(p: dict) -> tuple[dict, dict]:
@@ -62,12 +85,18 @@ def render_frame_file(p: dict) -> Path:
     h = int(round(w * 9 / 16))
     spec["render"]["width"] = w
     spec["render"]["height"] = h
-    fov = float(spec["scene"]["fov_deg"])
     seed = int(p.get("seed", 20261203))
-    strip = build_strip(spec, style, seed, fov + 12.0)
-    strip["az0"] = -math.radians(fov) / 2 - math.radians(6.0)
-    img = sample_frame(strip, spec, 0.0) * style["exposure"]
-    bgr = post_process(spec, style, img, seed)
+
+    if p.get("engine") == "fragment":
+        style = _fragment_style(style, p)
+        bgr = fragment_frame(_image_path(p), spec, style, seed, _fragment_params(p))
+    else:
+        fov = float(spec["scene"]["fov_deg"])
+        strip = build_strip(spec, style, seed, fov + 12.0)
+        strip["az0"] = -math.radians(fov) / 2 - math.radians(6.0)
+        img = sample_frame(strip, spec, 0.0) * style["exposure"]
+        bgr = post_process(spec, style, img, seed)
+
     out = OUT / f"frame_{int(time.time() * 1000)}.png"
     ok, buf = cv2.imencode(".png", bgr)
     if not ok:
@@ -77,19 +106,38 @@ def render_frame_file(p: dict) -> Path:
 
 
 def render_video_file(p: dict) -> Path:
-    import subprocess
     import shutil
+    import subprocess
     spec, style = params_to_spec_style(p)
     seconds = float(p.get("seconds", 8.0))
     seed = int(p.get("seed", 20261203))
     ts = int(time.time() * 1000)
     seq_dir = OUT / f"seq_{ts}"
-    render_sequence(spec, style, seed, seconds, seq_dir, style["exposure"])
     fps = int(spec["render"]["fps"])
+    hold = int(spec["render"]["hold_frames"])
+
+    if p.get("engine") == "fragment":
+        style = _fragment_style(style, p)
+        paths = fragment_clip(_image_path(p), spec, style, seed, seconds,
+                             _fragment_params(p), seq_dir)
+        hold_dir = seq_dir / "hold"
+        if hold_dir.exists():
+            shutil.rmtree(hold_dir)
+        hold_dir.mkdir(parents=True, exist_ok=True)
+        k = 0
+        for path in paths:
+            for _ in range(hold):
+                shutil.copyfile(path, hold_dir / f"f_{k:04d}.png")
+                k += 1
+        src = hold_dir / "f_%04d.png"
+    else:
+        render_sequence(spec, style, seed, seconds, seq_dir, style["exposure"])
+        src = seq_dir / "hold" / "f_%04d.png"
+
     out = OUT / f"video_{ts}.mp4"
     subprocess.run([
         "ffmpeg", "-y", "-hide_banner", "-loglevel", "error",
-        "-framerate", str(fps), "-i", str(seq_dir / "hold" / "f_%04d.png"),
+        "-framerate", str(fps), "-i", str(src),
         "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "16",
         "-movflags", "+faststart", str(out),
     ], check=True)
@@ -136,8 +184,8 @@ class Handler(BaseHTTPRequestHandler):
         try:
             n = int(self.headers.get("Content-Length", "0"))
             p = json.loads(self.rfile.read(n) or b"{}")
-            mode = p.get("mode", "frame")
-            if mode == "video":
+            kind = p.get("kind", p.get("mode", "frame"))
+            if kind == "video":
                 out = render_video_file(p)
             else:
                 out = render_frame_file(p)

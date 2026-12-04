@@ -32,6 +32,20 @@
         <button id="btn-random" class="rand">随机所有参数</button>
       </div>
 
+      <div class="group">
+        <label class="row"><span>渲染模式</span></label>
+        <select id="rmode">
+          <option value="canopy">程序化树冠</option>
+          <option value="fragment">碎块重组（任意图）</option>
+        </select>
+        <div id="frag-group">
+          <input id="rimage" class="path" type="text" spellcheck="false"
+                 value="256efb85030b4f4018adacf745cd98a7.jpg" />
+          <div id="frag-controls"></div>
+          <button id="btn-shuffle" class="rand">重新洗牌（新种子）</button>
+        </div>
+      </div>
+
       <div id="controls"></div>
 
       <div class="group">

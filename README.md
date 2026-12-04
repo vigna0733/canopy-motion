@@ -91,6 +91,21 @@ python src/canopy_rot.py --preset soft --video artifacts/preview/rot2s.mp4 --sec
 
 这对应实验艺术里的两条谱系：扫描线声化（The vOICe、La Macchina/Scanline spectral、Sonifyd）与整幅光栅/光声学（ANS、Oramics、McLaren、Yeo & Berger 的 raster scanning）。后续可加「整幅光栅→波表」模式，并把录音与成片合成。
 
+## 碎块模式（任意图 → 随机分层 + 运动）
+
+把任意照片拆成带羽化的碎块，按**细节强度加权**在等角条带上随机重排（随机位置/缩放/翻转/±22° 旋转/亮度抖动），分远中近三层各自虚化，再走同一套旋转曝光与后期。
+
+```bash
+python src/canopy_fragments.py --image 256efb85030b4f4018adacf745cd98a7.jpg --out artifacts/preview/frag_still.png
+python src/canopy_fragments.py --image 256efb85030b4f4018adacf745cd98a7.jpg --video artifacts/preview/frag2s.mp4 --seconds 2 --reshuffle 0
+```
+
+- `--reshuffle 0`：一份静态布局，相机转过去（连贯）。
+- `--reshuffle 1`：每帧重建布局（沸腾/datamosh）。
+- `--reshuffle N`：每 N 个 unique 帧重建一次。
+
+面板：渲染模式选「碎块重组（任意图）」，输入图片路径，调碎块密度/大小/羽化/景深分层/重洗周期；「重新洗牌」换随机种子。
+
 ## 下一步
 
 - 已补「仰拍弱弧」：相机 `pitch_deg=21°`，`measure_output` 测得 `flow_shear 8.9°`、`delta_dx −7.1`，2 秒成片 **all_pass=true**。

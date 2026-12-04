@@ -95,6 +95,30 @@ html, body {
 #btn-random:hover { border-color: var(--accent); color: var(--accent); }
 #btn-random:disabled { opacity: 0.45; cursor: default; }
 
+.path {
+  width: 100%;
+  margin-top: 8px;
+  background: var(--panel-2);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 8px 10px;
+  font-size: 12px;
+}
+#frag-group { margin-top: 8px; }
+#btn-shuffle {
+  width: 100%;
+  margin-top: 8px;
+  padding: 9px;
+  border-radius: 9px;
+  border: 1px solid var(--line);
+  background: var(--panel-2);
+  color: var(--text);
+  cursor: pointer;
+  font-size: 13px;
+}
+#btn-shuffle:hover { border-color: var(--accent); color: var(--accent); }
+
 #hud {
   position: absolute; top: 12px; left: 14px;
   font-size: 12px; color: var(--muted);

@@ -8,6 +8,8 @@ const P = {
   defocus: 1.5, gap_scale: 1.55,
   exposure: 1.65, contrast: 0.56, bloom: 0.72, vignette: 0.30, grain: 0.05,
   yaw_rate: 19.52, shutter: 0.11, roll: 2.0, rs: 0.25, pitch: 21,
+  frag_density: 1.0, frag_size: 1.0, frag_feather: 0.22, frag_defocus: 1.0,
+  frag_reshuffle: 0,
 };
 
 const PRESETS = {
@@ -52,6 +54,14 @@ const CONTROLS = [
   { key: 'grain', label: '颗粒', min: 0, max: 0.12, step: 0.005 },
 ];
 
+const FRAG_CONTROLS = [
+  { key: 'frag_density', label: '碎块密度', min: 0.4, max: 2.0, step: 0.05 },
+  { key: 'frag_size', label: '碎块大小', min: 0.6, max: 2.0, step: 0.05 },
+  { key: 'frag_feather', label: '羽化', min: 0.08, max: 0.4, step: 0.01 },
+  { key: 'frag_defocus', label: '景深分层', min: 0, max: 2.0, step: 0.05 },
+  { key: 'frag_reshuffle', label: '重洗周期', min: 0, max: 24, step: 1, unit: '帧' },
+];
+
 const img = document.getElementById('preview');
 const video = document.getElementById('videopreview');
 const placeholder = document.getElementById('placeholder');
@@ -59,6 +69,9 @@ const statusEl = document.getElementById('status');
 
 let seconds = 8;
 let busy = false;
+let fragSeed = 20261203;
+let renderMode = 'canopy';
+let renderToken = 0;
 
 function fmt(v, step) {
   if (step >= 1) return String(Math.round(v));
@@ -93,6 +106,45 @@ function buildControls() {
   }
 }
 
+function buildFragControls() {
+  const root = document.getElementById('frag-controls');
+  if (!root) return;
+  root.innerHTML = '';
+  for (const cfg of FRAG_CONTROLS) {
+    const wrap = document.createElement('div');
+    wrap.className = 'ctrl';
+    const lab = document.createElement('div');
+    lab.className = 'lab';
+    const name = document.createElement('span');
+    name.textContent = cfg.label;
+    const val = document.createElement('b');
+    val.textContent = fmt(P[cfg.key], cfg.step) + (cfg.unit || '');
+    lab.appendChild(name); lab.appendChild(val);
+    const inp = document.createElement('input');
+    inp.type = 'range';
+    inp.min = cfg.min; inp.max = cfg.max; inp.step = cfg.step;
+    inp.value = P[cfg.key];
+    inp.dataset.fragkey = cfg.key;
+    inp.addEventListener('input', () => {
+      P[cfg.key] = parseFloat(inp.value);
+      val.textContent = fmt(P[cfg.key], cfg.step) + (cfg.unit || '');
+    });
+    wrap.appendChild(lab); wrap.appendChild(inp);
+    root.appendChild(wrap);
+  }
+}
+
+function syncFragControls() {
+  document.querySelectorAll('#frag-controls input[type="range"]').forEach(inp => {
+    const key = inp.dataset.fragkey;
+    const cfg = FRAG_CONTROLS.find(c => c.key === key);
+    if (!cfg) return;
+    inp.value = P[key];
+    const val = inp.parentElement.querySelector('.lab b');
+    if (val) val.textContent = fmt(P[key], cfg.step) + (cfg.unit || '');
+  });
+}
+
 function syncControls() {
   document.querySelectorAll('#controls input[type="range"]').forEach(inp => {
     const key = inp.dataset.key;
@@ -124,6 +176,9 @@ function randVal(cfg) {
 function randomizeAll() {
   for (const cfg of CONTROLS) P[cfg.key] = randVal(cfg);
   syncControls();
+  for (const cfg of FRAG_CONTROLS) P[cfg.key] = randVal(cfg);
+  syncFragControls();
+  fragSeed = Math.floor(Math.random() * 1e9);
   for (const cfg of SON_CONTROLS) SON[cfg.key] = randVal(cfg);
   syncSonify();
   if (SON.running) { stopSonify(); startSonify(); }
@@ -132,7 +187,7 @@ function randomizeAll() {
 
 function setBusy(on, msg) {
   busy = on;
-  ['btn-preview', 'btn-full', 'btn-video', 'btn-random'].forEach(id => {
+  ['btn-preview', 'btn-full', 'btn-video', 'btn-random', 'btn-shuffle'].forEach(id => {
     const el = document.getElementById(id);
     if (el) el.disabled = on;
   });
@@ -141,11 +196,15 @@ function setBusy(on, msg) {
 
 async function render(mode, width) {
   if (busy) return;
+  const token = ++renderToken;
   setBusy(true, mode === 'video' ? '渲染视频中…（约 30–120s）' : '渲染中…（首次构建场景约 3–10s）');
   const body = Object.assign({}, P, {
-    mode,
+    kind: mode,
+    engine: renderMode,
     width: width || 960,
     seconds,
+    seed: fragSeed,
+    image: (document.getElementById('rimage') || {}).value || '',
   });
   try {
     const res = await fetch('/render', {
@@ -154,6 +213,7 @@ async function render(mode, width) {
       body: JSON.stringify(body),
     });
     const data = await res.json();
+    if (token !== renderToken) return;
     if (!res.ok || data.error) throw new Error(data.error || res.statusText);
     const url = data.url + '?t=' + Date.now();
     if (mode === 'video') {
@@ -193,6 +253,23 @@ function init() {
   sel.addEventListener('change', () => applyPreset(sel.value));
 
   document.getElementById('btn-random').addEventListener('click', randomizeAll);
+
+  const rmode = document.getElementById('rmode');
+  const fragGroup = document.getElementById('frag-group');
+  const updateMode = () => {
+    renderMode = rmode.value;
+    fragGroup.style.display = renderMode === 'fragment' ? '' : 'none';
+  };
+  rmode.value = renderMode;
+  rmode.addEventListener('change', updateMode);
+  updateMode();
+
+  document.getElementById('btn-shuffle').addEventListener('click', () => {
+    fragSeed = Math.floor(Math.random() * 1e9);
+    render('frame', 720);
+  });
+
+  buildFragControls();
 
   const sec = document.getElementById('seconds');
   const secval = document.getElementById('secval');
